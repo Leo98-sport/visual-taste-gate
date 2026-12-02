@@ -6,7 +6,7 @@ author: Leo98-sport
 agent_created: true
 metadata:
   version: "1.0"
-  source: 整合 Your Next Store critique（AI Slop Detection 十维度）、设计九原则；结合多轮实战纠偏沉淀
+  source: 整合 huashu-design critique-guide v1.0（六维度评分/一票否决/Top10常见病）、Your Next Store critique（AI Slop Detection 十维度）、设计九原则；结合多轮实战纠偏沉淀
 ---
 
 # visual-taste-gate · 审美关卡
@@ -140,5 +140,5 @@ AI 味检查：命中 ___ 条 / 无
 （YYYY-MM-DD | 触发 | 结论，一行式）
 
 2026-11-26 | 订书机电商图三轮被否（精修图→拼贴海报→卖点海报仍被批"生硬、审美不在线"） | 根因：把复刻版式当目标、抄装饰符号没抄设计逻辑、中文让模型渲染不可控、重复剪贴显廉价。确立两步法（无字底图+PIL叠字）与概念优先原则，建本技能固化六维度自评。
-2026-11-26 | 用户问"如何提升审美" | 结论：审美=概念关+六维度评分+AI味清单+一票否决+持续增量；来源 Your Next Store critique 十维度（AI Slop Detection）、设计九原则。
+2026-11-26 | 用户问"如何提升审美" | 结论：审美=概念关+六维度评分+AI味清单+一票否决+持续增量；来源 huashu-design critique-guide v1.0（六维度评分、一票否决、Top10常见病）、Your Next Store critique 十维度（AI Slop Detection）、设计九原则。
 2026-11-28 | 理发店门面图生图，原图盆栽被保留削弱高端感 | 结论：图生图负面词必须显式写 "potted plants, plants, clutter"，否则原图杂物会被 AI 当成结构保留；加上后两张现代高端方案盆栽清零。
