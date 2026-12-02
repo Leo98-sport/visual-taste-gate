@@ -1,0 +1,28 @@
+{
+  "name": "visual-taste-gate",
+  "version": "1.0.0",
+  "description": "Visual taste gate for AI agents — a mandatory self-scoring QA gate before shipping any AI-generated visual work. Six-dimension scorecard + AI-slop checklist + veto rules + product authenticity gate.",
+  "author": {
+    "name": "Leo98-sport",
+    "url": "https://github.com/Leo98-sport"
+  },
+  "homepage": "https://github.com/Leo98-sport/visual-taste-gate",
+  "repository": "https://github.com/Leo98-sport/visual-taste-gate",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "design",
+    "taste",
+    "visual-design",
+    "design-critique",
+    "ai-image-generation",
+    "quality-gate",
+    "ecommerce"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Visual Taste Gate",
+    "shortDescription": "Turn vague taste feedback into a scoreable, repeatable gate.",
+    "longDescription": "A mandatory self-review gate for AI-generated visual work: a three-question concept check before generating, a six-dimension scorecard after, a 14-item AI-slop checklist, veto rules that block delivery below 7, and a product authenticity gate for e-commerce imagery. Ships in Chinese and English."
+  }
+}
