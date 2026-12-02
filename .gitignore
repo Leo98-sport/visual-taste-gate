@@ -10,3 +10,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# 本地推送辅助脚本，不随仓库公开
+push_final.sh
