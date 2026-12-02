@@ -45,6 +45,7 @@
 | "模板感" | 换名字仍成立 | 从内容长母题 |
 
 ## 来源
+- huashu-design critique-guide v1.0（alchaincyf/huashu-design）：六维度评分、一票否决、Top10 常见病
 - Your Next Store critique 技能（yournextstore/yournextstore）：AI Slop Detection 十维度——AI 色板、渐变文字、发光暗色、玻璃拟态、hero metric 布局、卡片网格雷同、泛用字体
 - 设计九原则（virse.ai）：层级/间距/字体/对比/对齐/亲密性/一致性
 - 实战纠偏 2026-11-26：订书机电商图三轮
