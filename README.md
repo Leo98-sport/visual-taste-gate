@@ -7,9 +7,45 @@
 **Taste is a gate, not a gift.**
 **审美不是天赋，是可拆解、可评分、可检查的流程。**
 
+**给 AI Agent 的视觉交付闸门 —— 出图前问三句，出图后打六维分，不到 7 分不许交。**
+
 [English](#english) · [中文](#中文) · [MIT License](LICENSE) · [Issues](https://github.com/Leo98-sport/visual-taste-gate/issues)
 
 </div>
+
+---
+
+## 这是什么 · What this is
+
+一个 **Agent Skill**，装进 Claude Code / Codex / Cursor / WorkBuddy 后，你的 Agent 在交付任何视觉作品前，
+会被强制过一道打分闸门：**概念关三问 → 六维度评分 → AI 味清单 → 一票否决 → 商品真实性关卡**。
+
+A **quality gate for AI-generated visuals**. Install it as an Agent Skill and your agent has to clear a
+scoring gate before it hands you anything: concept check → six-dimension scorecard → AI-slop checklist →
+veto rules → product authenticity gate.
+
+```bash
+npx skills add https://github.com/Leo98-sport/visual-taste-gate --skill "visual-taste-gate"
+```
+
+---
+
+## 和已有工具的区别 · How it differs
+
+市面上已有几个同赛道技能，它们和本技能**解决的不是同一个问题**：
+
+| | huashu-design · taste-skill · hallmark | **visual-taste-gate** |
+|---|---|---|
+| **解决什么** | 怎么做出**不像 AI** 的东西（生成侧） | 做出来了，**敢不敢交**（交付侧） |
+| **管什么** | 风格系统、主题库、代码级反 slop | 概念是否成立、层级是否清楚、卖点是否可证 |
+| **怎么判** | linter / 浏览器截图 / 主题规则 | **六维打分 + 一票否决**，附扣分点交付 |
+| **卡在哪** | 生成过程中 | **交付前最后一米** |
+| **电商商品图** | 基本不覆盖 | **商品真实性关卡**：结构/光影/文案对齐 |
+| **中文文案** | 有限 | **两步法**：无字底图 + PIL 叠字，禁模型渲染中文 |
+
+**三者互补，可同时安装**：前两者负责生成，本技能负责验收。
+
+They are complementary, not competitors — install all three. The first two generate; this one decides what ships.
 
 ---
 
@@ -149,16 +185,58 @@ Light products on light backgrounds lose silhouette at thumbnail size — deepen
 ### Install
 
 ```bash
-git clone https://github.com/Leo98-sport/visual-taste-gate.git
-
-# Claude Code / generic
-cp -r visual-taste-gate ~/.claude/skills/visual-taste-gate
-
-# WorkBuddy
-cp -r visual-taste-gate ~/.workbuddy/skills/visual-taste-gate
+# vercel-labs agent-skills CLI — installs straight from the repo
+npx skills add https://github.com/Leo98-sport/visual-taste-gate --skill "visual-taste-gate"
 ```
 
-`SKILL.md` is the standard Agent Skill format — works with Claude Code, Codex, Cursor, WorkBuddy, and any SKILL.md-compatible agent.
+Or link it in place, so `git pull` keeps it current:
+
+```bash
+git clone https://github.com/Leo98-sport/visual-taste-gate.git
+cd visual-taste-gate
+
+./install.sh              # Claude Code
+./install.sh --codex      # Codex
+./install.sh --workbuddy  # WorkBuddy
+./install.sh --all-agents # both Claude Code and Codex
+```
+
+<details>
+<summary>Claude Code plugin</summary>
+
+```
+/plugin marketplace add Leo98-sport/visual-taste-gate
+/plugin install visual-taste-gate@visual-taste-gate
+```
+
+</details>
+
+<details>
+<summary>Codex plugin</summary>
+
+```bash
+codex plugin marketplace add Leo98-sport/visual-taste-gate
+codex plugin add visual-taste-gate@visual-taste-gate
+```
+
+Start a new Codex session afterwards so the skill is loaded.
+
+</details>
+
+<details>
+<summary>Manual copy</summary>
+
+```bash
+# Claude Code / generic
+cp -r skills/visual-taste-gate ~/.claude/skills/visual-taste-gate
+
+# WorkBuddy
+cp -r skills/visual-taste-gate ~/.workbuddy/skills/visual-taste-gate
+```
+
+</details>
+
+`SKILL.md` is the standard Agent Skill format — works with Claude Code, Codex, Cursor, WorkBuddy, and any SKILL.md-compatible agent. It installs nothing and needs no API keys.
 
 Trigger it by saying "审美关卡", "出图前把关", "taste gate", "design critique", or by calling it proactively on any visual task.
 
@@ -166,11 +244,17 @@ Trigger it by saying "审美关卡", "出图前把关", "taste gate", "design cr
 
 ```
 visual-taste-gate/
-├── SKILL.md                      # trigger conditions / concept gate / scorecard / slop list / workflow / template / authenticity gate
+├── SKILL.md                      # canonical source: trigger conditions / concept gate / scorecard / slop list / workflow / template / authenticity gate
+├── skills/visual-taste-gate/    # the skill package (npx skills, Claude Code & Codex plugins)
+├── .claude-plugin/               # Claude Code marketplace manifest
+├── .codex-plugin/                # Codex plugin manifest
+├── .agents/skills/               # generic agents layout
 ├── references/
 │   └── design-checklist.md       # pre-flight checklist: layout metrics / copy formulas / two-step rendering / 10 common diagnoses
 ├── assets/
-│   └── preview.png               # hero image
+│   ├── preview.png               # README hero image
+│   └── social-preview.png        # 1280×640 social preview
+├── install.sh                    # links the skill into your agent's skill dir
 ├── LICENSE                       # MIT
 └── .gitignore
 ```
@@ -184,6 +268,30 @@ visual-taste-gate/
 **审美不是天赋，是可拆解、可评分、可检查的流程。** 执行可以放大概念，但放大不了空洞——概念 ≤5 分的产品，后面做得再精致也不交付。
 
 本技能把「审美不行 / 太生硬 / 没购买欲」这类模糊抱怨，转成一套**可执行、可量化、可复盘**的强制自评机制。
+
+### 这是什么
+
+一个 **Agent Skill**。装进 Claude Code / Codex / Cursor / WorkBuddy 后，你的 Agent 在交付任何视觉作品前，
+会被强制过一道打分闸门：**概念关三问 → 六维度评分 → AI 味清单 → 一票否决 → 商品真实性关卡**。
+
+```bash
+npx skills add https://github.com/Leo98-sport/visual-taste-gate --skill "visual-taste-gate"
+```
+
+### 和已有工具的区别
+
+市面上已有几个同赛道技能，它们和本技能**解决的不是同一个问题**：
+
+| | huashu-design · taste-skill · hallmark | **visual-taste-gate** |
+|---|---|---|
+| **解决什么** | 怎么做出**不像 AI** 的东西（生成侧） | 做出来了，**敢不敢交**（交付侧） |
+| **管什么** | 风格系统、主题库、代码级反 slop | 概念是否成立、层级是否清楚、卖点是否可证 |
+| **怎么判** | linter / 浏览器截图 / 主题规则 | **六维打分 + 一票否决**，附扣分点交付 |
+| **卡在哪** | 生成过程中 | **交付前最后一米** |
+| **电商商品图** | 基本不覆盖 | **商品真实性关卡**：结构/光影/文案对齐 |
+| **中文文案** | 有限 | **两步法**：无字底图 + PIL 叠字，禁模型渲染中文 |
+
+**三者互补，可同时安装**：前两者负责生成，本技能负责验收。
 
 ### 出片前：概念关三问
 
@@ -300,17 +408,99 @@ visual-taste-gate/
 | "主题不清" | 概念缺失 | 回概念关三问 |
 | "模板感" | 换名字仍成立 | 从内容长母题 |
 
+### 目录结构
+
+```
+visual-taste-gate/
+├── SKILL.md                      # 技能主文件：触发条件 / 概念关 / 六维度评分 / AI味清单 / 流程 / 模板 / 真实性关卡
+├── skills/visual-taste-gate/    # 技能包本体（npx skills、Claude Code 与 Codex 插件读取此目录）
+├── .claude-plugin/               # Claude Code marketplace 清单
+├── .codex-plugin/                # Codex 插件清单
+├── .agents/skills/               # 通用 Agent 目录结构
+├── references/
+│   └── design-checklist.md       # 出片前对照清单：版式硬指标 / 卖点文案公式 / 两步法出图 / 十类常见病诊断
+├── assets/
+│   ├── preview.png               # README 首图
+│   └── social-preview.png        # 1280×640 社交预览图
+├── install.sh                    # 链接式安装脚本
+├── LICENSE                       # MIT
+└── .gitignore
+```
+
+### 安装
+
+```bash
+# vercel-labs agent-skills CLI —— 直接从仓库安装
+npx skills add https://github.com/Leo98-sport/visual-taste-gate --skill "visual-taste-gate"
+```
+
+或克隆后链接安装，`git pull` 即可保持最新：
+
+```bash
+git clone https://github.com/Leo98-sport/visual-taste-gate.git
+cd visual-taste-gate
+
+./install.sh              # Claude Code
+./install.sh --codex      # Codex
+./install.sh --workbuddy  # WorkBuddy
+./install.sh --all-agents # Claude Code 与 Codex 同时装
+```
+
+<details>
+<summary>Claude Code 插件</summary>
+
+```
+/plugin marketplace add Leo98-sport/visual-taste-gate
+/plugin install visual-taste-gate@visual-taste-gate
+```
+
+</details>
+
+<details>
+<summary>Codex 插件</summary>
+
+```bash
+codex plugin marketplace add Leo98-sport/visual-taste-gate
+codex plugin add visual-taste-gate@visual-taste-gate
+```
+
+装完请新开一个 Codex 会话让技能生效。
+
+</details>
+
+<details>
+<summary>手动拷贝</summary>
+
+```bash
+# Claude Code / 通用
+cp -r skills/visual-taste-gate ~/.claude/skills/visual-taste-gate
+
+# WorkBuddy
+cp -r skills/visual-taste-gate ~/.workbuddy/skills/visual-taste-gate
+```
+
+</details>
+
+`SKILL.md` 是标准 Agent Skill 格式，Claude Code / Codex / Cursor / WorkBuddy 等均可用。不安装任何依赖，不需要 API key。
+
+触发方式：说出「审美关卡」「出图前把关」「taste gate」「design critique」，或在出图任务中主动调用。
+
 ---
 
 ## 来源与致谢 · Credits
 
-- **Your Next Store** `critique` 技能（[yournextstore/yournextstore](https://github.com/yournextstore/yournextstore)）—— AI Slop Detection 十维度：AI 色板、渐变文字、发光暗色、玻璃拟态、hero metric 布局、卡片网格雷同、泛用字体
-- **设计九原则**（virse.ai）—— 层级 / 间距 / 字体 / 对比 / 对齐 / 亲密性 / 一致性
+- **[alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design)**（31.4k★）—— 六维度评分、一票否决、Top10 常见病（critique-guide v1.0）
+- **[yournextstore/yournextstore](https://github.com/yournextstore/yournextstore)** `critique` 技能 —— AI Slop Detection 十维度：AI 色板、渐变文字、发光暗色、玻璃拟态、hero metric 布局、卡片网格雷同、泛用字体
+- **[pbakaus/impeccable](https://github.com/pbakaus/impeccable)** —— 设计九原则（层级 / 间距 / 字体 / 对比 / 对齐 / 亲密性 / 一致性）
 - 多轮实战纠偏沉淀（2026-11 起）
 
 本仓库在此基础上补充了电商图「商品真实性关卡」与中文文案两步法，并按 Agent Skill 规范重构为可自评、可复盘的闭环。
 
 On top of these sources, this repo adds the e-commerce **product authenticity gate** and the **two-step Chinese text rendering** method, restructured into a self-scoring, repeatable loop under the Agent Skill spec.
+
+> **与同类工具的分工**：huashu-design / taste-skill / hallmark 主要解决**「怎么做出不像 AI 的东西」**（生成侧）；
+> 本技能解决**「东西做出来了，敢不敢交」**（交付侧）—— 一道可量化、可一票否决的验收闸门。
+> 两者互补，可同时安装。
 
 ---
 
