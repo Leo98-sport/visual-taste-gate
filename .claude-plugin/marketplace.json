@@ -1,0 +1,37 @@
+{
+  "name": "visual-taste-gate",
+  "description": "Visual taste gate for AI agents — a mandatory self-scoring QA gate before shipping any AI-generated visual work. 六维度评分 + AI味负面清单 + 一票否决 + 商品真实性关卡。",
+  "owner": {
+    "name": "Leo98-sport",
+    "url": "https://github.com/Leo98-sport"
+  },
+  "plugins": [
+    {
+      "name": "visual-taste-gate",
+      "description": "Turn vague taste feedback (\"too stiff\", \"no purchase desire\", \"looks AI-made\") into a scoreable, repeatable delivery gate: concept check, six-dimension scorecard, AI-slop checklist, veto rules, and a product authenticity gate for e-commerce.",
+      "version": "1.0.0",
+      "source": "./",
+      "skills": [
+        "./skills/visual-taste-gate"
+      ],
+      "author": {
+        "name": "Leo98-sport",
+        "url": "https://github.com/Leo98-sport"
+      },
+      "homepage": "https://github.com/Leo98-sport/visual-taste-gate",
+      "repository": "https://github.com/Leo98-sport/visual-taste-gate",
+      "license": "MIT",
+      "keywords": [
+        "skills",
+        "design",
+        "taste",
+        "visual-design",
+        "design-critique",
+        "ai-image-generation",
+        "quality-gate",
+        "ecommerce",
+        "creative-direction"
+      ]
+    }
+  ]
+}
